@@ -1,0 +1,684 @@
+=== SCENARIO: CONFLICT ===
+╔══════════════════════════════════════════════════════════════════╗
+║     POST FIAT NETWORK HEALTH ORACLE  —  CONFLICT RESOLUTION     ║
+╚══════════════════════════════════════════════════════════════════╝
+  Report ID  : 00a8b27a-09b9-4fc7-b9e3-5929c0fbeeb4
+  Produced   : 2026-03-11T20:23:18.225734+00:00
+  Scenario   : CONFLICT
+  Nodes      : 6 accepted / 0 rejected
+
+── CONSENSUS RESULT ─────────────────────────────────────────────────
+  Sync state  : SYNCED  (raw score 0.8447)
+  Ledger seq  : 9,204,820
+  Ledger hash : A3F9C2  (100.0% weight agreement)
+  Clear win   : YES  (delta 0.5710, threshold 0.15)
+
+  Sync group weights:
+    synced      █████████████████████████████████████████████  4.5000
+    syncing     ██████████            1.0907
+    diverged    ███                   0.3695
+    offline                           0.0100
+
+── HEALTH SCORE ─────────────────────────────────────────────────────
+  Score  :  76.37 / 100   🟢 HEALTHY
+  Routing: escalate_sync_split
+
+  Score breakdown:
+    sync       : 33.79 / 40.00
+    uptime     : 21.25 / 25.00
+    peer conn  : 10.00 / 15.00
+    latency    :  8.00 / 10.00
+    error-free :  3.33 / 10.00
+
+── CONFLICT ANALYSIS ────────────────────────────────────────────────
+  ⚠️ Conflict detected : True
+  Type              : sync_split
+    synced_count: 3
+    syncing_count: 1
+    diverged_count: 1
+
+── NODE VERDICTS ────────────────────────────────────────────────────
+  NODE ID              CLASS              SYNC              SEQ    UPT%  PEERS   EFF-W  FLAGS
+  vl-mainnet-01        full_validator     synced      9,204,820   100.0     22   1.500  —
+  vl-mainnet-02        full_validator     synced      9,204,820   100.0     19   1.500  —
+  vl-mainnet-03        full_validator     synced      9,204,821    99.9     25   1.500  seq_ahead_of_peers
+  vl-partial-04        partial_validator  syncing     9,204,812    94.2     10   1.091  seq_outlier, sync_lag, peer_count_low
+  vl-observer-05       observer           diverged    9,204,778    71.5      5   0.370  seq_outlier, low_peer_count, high_latency
+  vl-archival-06       archival           offline       offline     0.0      0   0.010  non_participatory, node_unreachable
+
+── ROUTING INSTRUCTION FOR HIVE MIND ───────────────────────────────
+  Directive : ESCALATE_SYNC_SPLIT
+  Context   : This pf-network-health-v1 payload is the authoritative
+              oracle verdict for the current epoch. Hive Mind should
+              use 'consensus.ledger_seq' as the reference point for
+              all task scheduling decisions. Nodes in 'excluded' or
+              'diverged' state must not receive new task assignments.
+  INTEGRATION STUB: live UNL telemetry feed not yet active.
+════════════════════════════════════════════════════════════════════
+
+── RAW pf-network-health-v1 JSON ────────────────────────────────────
+{
+  "schema": "pf-network-health-v1",
+  "report_id": "00a8b27a-09b9-4fc7-b9e3-5929c0fbeeb4",
+  "produced_at": "2026-03-11T20:23:18.225734+00:00",
+  "oracle_version": "1.0.0",
+  "consensus": {
+    "sync_state": "synced",
+    "ledger_seq": 9204820,
+    "ledger_hash": "A3F9C2",
+    "ledger_hash_pct": 100.0,
+    "sync_raw_score": 0.8447,
+    "consensus_clear": true,
+    "score_delta": 0.571,
+    "sync_group_weights": {
+      "synced": 4.5,
+      "syncing": 1.0907,
+      "diverged": 0.3695,
+      "offline": 0.01
+    }
+  },
+  "health": {
+    "score": 76.37,
+    "status": "healthy",
+    "breakdown": {
+      "sync": 33.79,
+      "uptime": 21.25,
+      "peer": 10.0,
+      "latency": 8.0,
+      "error_free": 3.33
+    }
+  },
+  "conflict": {
+    "detected": true,
+    "type": "sync_split",
+    "detail": {
+      "synced_count": 3,
+      "syncing_count": 1,
+      "diverged_count": 1
+    }
+  },
+  "routing_hint": "escalate_sync_split",
+  "node_count": {
+    "total": 6,
+    "accepted": 6,
+    "rejected": 0
+  },
+  "node_verdicts": [
+    {
+      "node_id": "vl-mainnet-01",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.98,
+      "peer_count": 22,
+      "latency_ms": 41,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-mainnet-02",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.95,
+      "peer_count": 19,
+      "latency_ms": 38,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-mainnet-03",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204821,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.91,
+      "peer_count": 25,
+      "latency_ms": 44,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [
+        "seq_ahead_of_peers"
+      ],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-partial-04",
+      "node_class": "partial_validator",
+      "sync_state": "syncing",
+      "ledger_seq": 9204812,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 94.2,
+      "peer_count": 10,
+      "latency_ms": 142,
+      "trust_weight": 1.1,
+      "effective_weight": 1.0907,
+      "sync_score": 0.5,
+      "weighted_sync": 0.54537,
+      "error_flags": [
+        "sync_lag",
+        "peer_count_low"
+      ],
+      "anomalies": [
+        "seq_outlier:delta=8"
+      ],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-observer-05",
+      "node_class": "observer",
+      "sync_state": "diverged",
+      "ledger_seq": 9204778,
+      "ledger_hash": "F2A817",
+      "uptime_pct": 71.5,
+      "peer_count": 5,
+      "latency_ms": 890,
+      "trust_weight": 0.7,
+      "effective_weight": 0.3695,
+      "sync_score": 0.0,
+      "weighted_sync": 0.0,
+      "error_flags": [
+        "ledger_fork_detected",
+        "hash_mismatch",
+        "peer_count_low"
+      ],
+      "anomalies": [
+        "seq_outlier:delta=42",
+        "low_peer_count:5",
+        "high_latency:890ms",
+        "non_participatory:diverged"
+      ],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-archival-06",
+      "node_class": "archival",
+      "sync_state": "offline",
+      "ledger_seq": 0,
+      "ledger_hash": "000000",
+      "uptime_pct": 0.0,
+      "peer_count": 0,
+      "latency_ms": 0,
+      "trust_weight": 0.8,
+      "effective_weight": 0.01,
+      "sync_score": -0.25,
+      "weighted_sync": -0.0025,
+      "error_flags": [
+        "node_unreachable"
+      ],
+      "anomalies": [
+        "non_participatory:offline"
+      ],
+      "excluded": false
+    }
+  ],
+  "diagnostics": {
+    "rejected_signals": [],
+    "total_weight": 5.9703,
+    "consensus_clear_delta": 0.15,
+    "ledger_seq_threshold": 5,
+    "max_signal_age_s": 300,
+    "uptime_penalty_pct": 95.0,
+    "stub": true
+  }
+}
+
+=== SCENARIO: HEALTHY ===
+╔══════════════════════════════════════════════════════════════════╗
+║     POST FIAT NETWORK HEALTH ORACLE  —  CONFLICT RESOLUTION     ║
+╚══════════════════════════════════════════════════════════════════╝
+  Report ID  : d3a2a402-4dea-4451-8c71-1b483cac5f3a
+  Produced   : 2026-03-11T20:23:18.346378+00:00
+  Scenario   : HEALTHY
+  Nodes      : 6 accepted / 0 rejected
+
+── CONSENSUS RESULT ─────────────────────────────────────────────────
+  Sync state  : SYNCED  (raw score 1.0000)
+  Ledger seq  : 9,204,820
+  Ledger hash : A3F9C2  (100.0% weight agreement)
+  Clear win   : YES  (delta 1.0000, threshold 0.15)
+
+  Sync group weights:
+    synced      ███████████████████████████████████████████████████████████████████████  7.1000
+
+── HEALTH SCORE ─────────────────────────────────────────────────────
+  Score  :  99.91 / 100   🟢 OPTIMAL
+  Routing: nominal_operations
+
+  Score breakdown:
+    sync       : 40.00 / 40.00
+    uptime     : 24.91 / 25.00
+    peer conn  : 15.00 / 15.00
+    latency    : 10.00 / 10.00
+    error-free : 10.00 / 10.00
+
+── CONFLICT ANALYSIS ────────────────────────────────────────────────
+  ✓ Conflict detected : False
+  Type              : none
+
+── NODE VERDICTS ────────────────────────────────────────────────────
+  NODE ID              CLASS              SYNC              SEQ    UPT%  PEERS   EFF-W  FLAGS
+  vl-mainnet-01        full_validator     synced      9,204,820   100.0     22   1.500  —
+  vl-mainnet-02        full_validator     synced      9,204,820   100.0     19   1.500  —
+  vl-mainnet-03        full_validator     synced      9,204,820    99.9     25   1.500  —
+  vl-partial-04        partial_validator  synced      9,204,820    99.4     14   1.100  —
+  vl-archival-06       archival           synced      9,204,819    99.1     16   0.800  —
+  vl-observer-05       observer           synced      9,204,820    98.8     11   0.700  —
+
+── ROUTING INSTRUCTION FOR HIVE MIND ───────────────────────────────
+  Directive : NOMINAL_OPERATIONS
+  Context   : This pf-network-health-v1 payload is the authoritative
+              oracle verdict for the current epoch. Hive Mind should
+              use 'consensus.ledger_seq' as the reference point for
+              all task scheduling decisions. Nodes in 'excluded' or
+              'diverged' state must not receive new task assignments.
+  INTEGRATION STUB: live UNL telemetry feed not yet active.
+════════════════════════════════════════════════════════════════════
+
+── RAW pf-network-health-v1 JSON ────────────────────────────────────
+{
+  "schema": "pf-network-health-v1",
+  "report_id": "d3a2a402-4dea-4451-8c71-1b483cac5f3a",
+  "produced_at": "2026-03-11T20:23:18.346378+00:00",
+  "oracle_version": "1.0.0",
+  "consensus": {
+    "sync_state": "synced",
+    "ledger_seq": 9204820,
+    "ledger_hash": "A3F9C2",
+    "ledger_hash_pct": 100.0,
+    "sync_raw_score": 1.0,
+    "consensus_clear": true,
+    "score_delta": 1.0,
+    "sync_group_weights": {
+      "synced": 7.1
+    }
+  },
+  "health": {
+    "score": 99.91,
+    "status": "optimal",
+    "breakdown": {
+      "sync": 40.0,
+      "uptime": 24.91,
+      "peer": 15.0,
+      "latency": 10.0,
+      "error_free": 10.0
+    }
+  },
+  "conflict": {
+    "detected": false,
+    "type": "none",
+    "detail": {}
+  },
+  "routing_hint": "nominal_operations",
+  "node_count": {
+    "total": 6,
+    "accepted": 6,
+    "rejected": 0
+  },
+  "node_verdicts": [
+    {
+      "node_id": "vl-mainnet-01",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.98,
+      "peer_count": 22,
+      "latency_ms": 41,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-mainnet-02",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.95,
+      "peer_count": 19,
+      "latency_ms": 38,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-mainnet-03",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.91,
+      "peer_count": 25,
+      "latency_ms": 44,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-partial-04",
+      "node_class": "partial_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.4,
+      "peer_count": 14,
+      "latency_ms": 62,
+      "trust_weight": 1.1,
+      "effective_weight": 1.1,
+      "sync_score": 1.0,
+      "weighted_sync": 1.1,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-observer-05",
+      "node_class": "observer",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 98.8,
+      "peer_count": 11,
+      "latency_ms": 78,
+      "trust_weight": 0.7,
+      "effective_weight": 0.7,
+      "sync_score": 1.0,
+      "weighted_sync": 0.7,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-archival-06",
+      "node_class": "archival",
+      "sync_state": "synced",
+      "ledger_seq": 9204819,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.1,
+      "peer_count": 16,
+      "latency_ms": 55,
+      "trust_weight": 0.8,
+      "effective_weight": 0.8,
+      "sync_score": 1.0,
+      "weighted_sync": 0.8,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    }
+  ],
+  "diagnostics": {
+    "rejected_signals": [],
+    "total_weight": 7.1,
+    "consensus_clear_delta": 0.15,
+    "ledger_seq_threshold": 5,
+    "max_signal_age_s": 300,
+    "uptime_penalty_pct": 95.0,
+    "stub": true
+  }
+}
+
+=== SCENARIO: PARTITION ===
+╔══════════════════════════════════════════════════════════════════╗
+║     POST FIAT NETWORK HEALTH ORACLE  —  CONFLICT RESOLUTION     ║
+╚══════════════════════════════════════════════════════════════════╝
+  Report ID  : 19a6aa79-4bdc-44db-8223-8773e512fb73
+  Produced   : 2026-03-11T20:23:18.496102+00:00
+  Scenario   : PARTITION
+  Nodes      : 6 accepted / 0 rejected
+
+── CONSENSUS RESULT ─────────────────────────────────────────────────
+  Sync state  : SYNCED  (raw score 0.9442)
+  Ledger seq  : 9,204,820
+  Ledger hash : A3F9C2  (55.6% weight agreement)
+  Clear win   : YES  (delta 0.7832, threshold 0.15)
+
+  Sync group weights:
+    synced      █████████████████████████████████████████████████████  5.3945
+    syncing     ██████                0.6514
+    offline                           0.0100
+
+── HEALTH SCORE ─────────────────────────────────────────────────────
+  Score  :  78.70 / 100   🟢 HEALTHY
+  Routing: escalate_fork
+
+  Score breakdown:
+    sync       : 37.77 / 40.00
+    uptime     : 21.59 / 25.00
+    peer conn  : 10.00 / 15.00
+    latency    :  6.00 / 10.00
+    error-free :  3.33 / 10.00
+
+── CONFLICT ANALYSIS ────────────────────────────────────────────────
+  ⚠️ Conflict detected : True
+  Type              : ledger_fork
+    hash_groups: {'A3F9C2': ['vl-mainnet-01', 'vl-mainnet-02'], 'D71E84': ['vl-mainnet-03', 'vl-partial-04']}
+    fork_count: 2
+
+── NODE VERDICTS ────────────────────────────────────────────────────
+  NODE ID              CLASS              SYNC              SEQ    UPT%  PEERS   EFF-W  FLAGS
+  vl-mainnet-01        full_validator     synced      9,204,820   100.0     20   1.500  —
+  vl-mainnet-02        full_validator     synced      9,204,820   100.0     18   1.500  —
+  vl-mainnet-03        full_validator     synced      9,204,820    97.2     12   1.369  ledger_fork_detected, hash_mismatch
+  vl-partial-04        partial_validator  synced      9,204,820    96.1      9   1.026  ledger_fork_detected
+  vl-observer-05       observer           syncing     9,204,817    88.4      6   0.651  low_peer_count, peer_count_low
+  vl-archival-06       archival           offline       offline     0.0      0   0.010  non_participatory, node_unreachable
+
+── ROUTING INSTRUCTION FOR HIVE MIND ───────────────────────────────
+  Directive : ESCALATE_FORK
+  Context   : This pf-network-health-v1 payload is the authoritative
+              oracle verdict for the current epoch. Hive Mind should
+              use 'consensus.ledger_seq' as the reference point for
+              all task scheduling decisions. Nodes in 'excluded' or
+              'diverged' state must not receive new task assignments.
+  INTEGRATION STUB: live UNL telemetry feed not yet active.
+════════════════════════════════════════════════════════════════════
+
+── RAW pf-network-health-v1 JSON ────────────────────────────────────
+{
+  "schema": "pf-network-health-v1",
+  "report_id": "19a6aa79-4bdc-44db-8223-8773e512fb73",
+  "produced_at": "2026-03-11T20:23:18.496102+00:00",
+  "oracle_version": "1.0.0",
+  "consensus": {
+    "sync_state": "synced",
+    "ledger_seq": 9204820,
+    "ledger_hash": "A3F9C2",
+    "ledger_hash_pct": 55.6,
+    "sync_raw_score": 0.9442,
+    "consensus_clear": true,
+    "score_delta": 0.7832,
+    "sync_group_weights": {
+      "synced": 5.3945,
+      "syncing": 0.6514,
+      "offline": 0.01
+    }
+  },
+  "health": {
+    "score": 78.7,
+    "status": "healthy",
+    "breakdown": {
+      "sync": 37.77,
+      "uptime": 21.59,
+      "peer": 10.0,
+      "latency": 6.0,
+      "error_free": 3.33
+    }
+  },
+  "conflict": {
+    "detected": true,
+    "type": "ledger_fork",
+    "detail": {
+      "hash_groups": {
+        "A3F9C2": [
+          "vl-mainnet-01",
+          "vl-mainnet-02"
+        ],
+        "D71E84": [
+          "vl-mainnet-03",
+          "vl-partial-04"
+        ]
+      },
+      "fork_count": 2
+    }
+  },
+  "routing_hint": "escalate_fork",
+  "node_count": {
+    "total": 6,
+    "accepted": 6,
+    "rejected": 0
+  },
+  "node_verdicts": [
+    {
+      "node_id": "vl-mainnet-01",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.98,
+      "peer_count": 20,
+      "latency_ms": 41,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-mainnet-02",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 99.95,
+      "peer_count": 18,
+      "latency_ms": 39,
+      "trust_weight": 1.5,
+      "effective_weight": 1.5,
+      "sync_score": 1.0,
+      "weighted_sync": 1.5,
+      "error_flags": [],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-mainnet-03",
+      "node_class": "full_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "D71E84",
+      "uptime_pct": 97.2,
+      "peer_count": 12,
+      "latency_ms": 310,
+      "trust_weight": 1.5,
+      "effective_weight": 1.3685,
+      "sync_score": 1.0,
+      "weighted_sync": 1.36852,
+      "error_flags": [
+        "ledger_fork_detected",
+        "hash_mismatch"
+      ],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-partial-04",
+      "node_class": "partial_validator",
+      "sync_state": "synced",
+      "ledger_seq": 9204820,
+      "ledger_hash": "D71E84",
+      "uptime_pct": 96.1,
+      "peer_count": 9,
+      "latency_ms": 280,
+      "trust_weight": 1.1,
+      "effective_weight": 1.026,
+      "sync_score": 1.0,
+      "weighted_sync": 1.02598,
+      "error_flags": [
+        "ledger_fork_detected"
+      ],
+      "anomalies": [],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-observer-05",
+      "node_class": "observer",
+      "sync_state": "syncing",
+      "ledger_seq": 9204817,
+      "ledger_hash": "A3F9C2",
+      "uptime_pct": 88.4,
+      "peer_count": 6,
+      "latency_ms": 190,
+      "trust_weight": 0.7,
+      "effective_weight": 0.6514,
+      "sync_score": 0.5,
+      "weighted_sync": 0.32568,
+      "error_flags": [
+        "peer_count_low"
+      ],
+      "anomalies": [
+        "low_peer_count:6"
+      ],
+      "excluded": false
+    },
+    {
+      "node_id": "vl-archival-06",
+      "node_class": "archival",
+      "sync_state": "offline",
+      "ledger_seq": 0,
+      "ledger_hash": "000000",
+      "uptime_pct": 0.0,
+      "peer_count": 0,
+      "latency_ms": 0,
+      "trust_weight": 0.8,
+      "effective_weight": 0.01,
+      "sync_score": -0.25,
+      "weighted_sync": -0.0025,
+      "error_flags": [
+        "node_unreachable"
+      ],
+      "anomalies": [
+        "non_participatory:offline"
+      ],
+      "excluded": false
+    }
+  ],
+  "diagnostics": {
+    "rejected_signals": [],
+    "total_weight": 6.0559,
+    "consensus_clear_delta": 0.15,
+    "ledger_seq_threshold": 5,
+    "max_signal_age_s": 300,
+    "uptime_penalty_pct": 95.0,
+    "stub": true
+  }
+}

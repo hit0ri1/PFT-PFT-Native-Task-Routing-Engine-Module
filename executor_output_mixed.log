@@ -1,0 +1,105 @@
+
+[stack] Generating context payload — scenario=mixed
+[stack] Layer 3 produced 7 instructions, 7 assigned
+  2026-03-13T19:06:13  [ingest] queued task-0091 → task-node-alpha [critical]
+  2026-03-13T19:06:13  [ingest] queued task-0104 → task-node-beta [high]
+  2026-03-13T19:06:13  [ingest] queued task-0088 → task-node-alpha [medium]
+  2026-03-13T19:06:13  [ingest] queued task-0117 → task-node-alpha [medium]
+  2026-03-13T19:06:13  [ingest] queued task-0122 → task-node-gamma [medium]
+  2026-03-13T19:06:13  [ingest] queued task-0131 → task-node-epsilon [low]
+  2026-03-13T19:06:13  [ingest] queued task-0142 → task-node-alpha [low]
+[stack] Executor ingested 7 tasks — running simulation
+  2026-03-13T19:06:13  [dispatch] task-0091 → task-node-alpha [critical] ack=True
+  2026-03-13T19:06:13  [dispatch] task-0104 → task-node-beta [high] ack=True
+  2026-03-13T19:06:13  [dispatch] task-0088 → task-node-alpha [medium] ack=True
+  2026-03-13T19:06:13  [dispatch] task-0117 → task-node-alpha [medium] ack=True
+  2026-03-13T19:06:13  [dispatch] task-0122 → task-node-gamma [medium] ack=True
+  2026-03-13T19:06:13  [dispatch] task-0131 → task-node-epsilon [low] ack=False
+  2026-03-13T19:06:13  [dispatch] task-0142 → task-node-alpha [low] ack=True
+  2026-03-13T19:06:13  [ack] task-0091 acknowledged by task-node-alpha
+  2026-03-13T19:06:13  [ack] task-0104 acknowledged by task-node-beta
+  2026-03-13T19:06:13  [ack] task-0088 acknowledged by task-node-alpha
+  2026-03-13T19:06:13  [ack] task-0117 acknowledged by task-node-alpha
+  2026-03-13T19:06:13  [ack] task-0122 acknowledged by task-node-gamma
+  2026-03-13T19:06:13  [ack] task-0131 acknowledged by task-node-epsilon
+  2026-03-13T19:06:13  [ack] task-0142 acknowledged by task-node-alpha
+  2026-03-13T19:06:13  [running] task-0091 now RUNNING on task-node-alpha
+  2026-03-13T19:06:13  [running] task-0104 now RUNNING on task-node-beta
+  2026-03-13T19:06:13  [running] task-0088 now RUNNING on task-node-alpha
+  2026-03-13T19:06:13  [running] task-0117 now RUNNING on task-node-alpha
+  2026-03-13T19:06:13  [running] task-0122 now RUNNING on task-node-gamma
+  2026-03-13T19:06:13  [running] task-0131 now RUNNING on task-node-epsilon
+  2026-03-13T19:06:13  [running] task-0142 now RUNNING on task-node-alpha
+  2026-03-13T19:06:15  [complete] task-0091 COMPLETED on task-node-alpha (output_hash=0x42de8e2b41c749b1)
+  2026-03-13T19:06:16  [complete] task-0104 COMPLETED on task-node-beta (output_hash=0x75e02d6e4afb4b7e)
+  2026-03-13T19:06:17  [complete] task-0088 COMPLETED on task-node-alpha (output_hash=0x7ee514458a2742f2)
+  2026-03-13T19:06:17  [complete] task-0117 COMPLETED on task-node-alpha (output_hash=0x60ff2a1f99fd457b)
+  2026-03-13T19:06:17  [complete] task-0122 COMPLETED on task-node-gamma (output_hash=0xa8084663b0804a9e)
+  2026-03-13T19:06:18  [complete] task-0131 COMPLETED on task-node-epsilon (output_hash=0xb89270cab3524b80)
+  2026-03-13T19:06:18  [complete] task-0142 COMPLETED on task-node-alpha (output_hash=0x83bc608f7aa14def)
+
+╔══════════════════════════════════════════════════════════════════╗
+║     POST FIAT HIVE MIND EXECUTOR  —  EXECUTION REPORT           ║
+╚══════════════════════════════════════════════════════════════════╝
+  Scenario     : MIXED
+  Produced at  : 2026-03-13T19:06:18.625811+00:00
+  Tasks total  : 7  |  Completed: 7  |  Failed: 0  |  In-flight: 0
+  Completion   : 100.0%  |  Failure: 0.0%  |  Reroutes: 0
+  Receipts     : 28
+
+── NODE LOAD POST-EXECUTION ──────────────────────────────────────
+  task-node-alpha               —  (0 active)
+  task-node-beta                —  (0 active)
+  task-node-epsilon             —  (0 active)
+  task-node-gamma               —  (0 active)
+
+── TASK EXECUTION SUMMARY ────────────────────────────────────────
+  TASK ID        PRI        STATE          NODE                       TRANSITIONS
+  ✓ task-0091     critical   COMPLETED      task-node-alpha            4 receipts
+  ✓ task-0104     high       COMPLETED      task-node-beta             4 receipts
+  ✓ task-0131     low        COMPLETED      task-node-epsilon          4 receipts
+  ✓ task-0142     low        COMPLETED      task-node-alpha            4 receipts
+  ✓ task-0088     medium     COMPLETED      task-node-alpha            4 receipts
+  ✓ task-0117     medium     COMPLETED      task-node-alpha            4 receipts
+  ✓ task-0122     medium     COMPLETED      task-node-gamma            4 receipts
+
+── TRANSITION TIMELINE ───────────────────────────────────────────
+  19:06:13  →  task-0091             QUEUED → DISPATCHED      dispatched to task-node-alpha (ack=True)
+  19:06:13  →  task-0104             QUEUED → DISPATCHED      dispatched to task-node-beta (ack=True)
+  19:06:13  →  task-0088             QUEUED → DISPATCHED      dispatched to task-node-alpha (ack=True)
+  19:06:13  →  task-0117             QUEUED → DISPATCHED      dispatched to task-node-alpha (ack=True)
+  19:06:13  →  task-0122             QUEUED → DISPATCHED      dispatched to task-node-gamma (ack=True)
+  19:06:13  →  task-0131             QUEUED → DISPATCHED      dispatched to task-node-epsilon (ack=False
+  19:06:13  →  task-0142             QUEUED → DISPATCHED      dispatched to task-node-alpha (ack=True)
+  19:06:13  ◉  task-0091         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ◉  task-0104         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ◉  task-0088         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ◉  task-0117         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ◉  task-0122         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ◉  task-0131         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ◉  task-0142         DISPATCHED → ACKNOWLEDGED    node_acknowledged
+  19:06:13  ▶  task-0091       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:13  ▶  task-0104       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:13  ▶  task-0088       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:13  ▶  task-0117       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:13  ▶  task-0122       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:13  ▶  task-0131       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:13  ▶  task-0142       ACKNOWLEDGED → RUNNING         execution_started
+  19:06:15  ✓  task-0091            RUNNING → COMPLETED       execution_success
+  19:06:16  ✓  task-0104            RUNNING → COMPLETED       execution_success
+  19:06:17  ✓  task-0088            RUNNING → COMPLETED       execution_success
+  19:06:17  ✓  task-0117            RUNNING → COMPLETED       execution_success
+  19:06:17  ✓  task-0122            RUNNING → COMPLETED       execution_success
+  19:06:18  ✓  task-0131            RUNNING → COMPLETED       execution_success
+  19:06:18  ✓  task-0142            RUNNING → COMPLETED       execution_success
+
+── INTEGRATION CHAIN STATUS ──────────────────────────────────────
+  Layer 1  pf_network_health_oracle.py    ✓ feeds network status
+  Layer 2  pf_context_injector.py         ✓ formats global state
+  Layer 3  pf_task_routing_engine.py      ✓ assigns node per task
+  Layer 4  pf_signal_arbiter.py           ✓ resolves agent conflicts
+  Layer 5  pf_hive_mind_executor.py       ✓ dispatches + tracks lifecycle
+  Feedback pf-execution-receipt-v1        → Layer 1 completion signal
+           pf-reroute-signal-v1           → Layer 3 re-intake (stalls)
+  INTEGRATION STUB: live node RPC not yet active
+════════════════════════════════════════════════════════════════════

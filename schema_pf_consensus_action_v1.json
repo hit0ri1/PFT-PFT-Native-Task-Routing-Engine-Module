@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "pf-consensus-action-v1",
+  "title": "Post Fiat Consensus Action",
+  "description": "Output payload emitted by the Multi-Agent Signal Arbiter after resolving conflicts across inbound pf-signal-v1 messages.",
+  "type": "object",
+  "required": [
+    "schema",
+    "consensus_id",
+    "produced_at",
+    "arbiter_version",
+    "resolution_method",
+    "signal_count",
+    "participating_agents",
+    "winning_action",
+    "winning_protocol",
+    "consensus_allocation_bps",
+    "consensus_confidence",
+    "conflict_detected",
+    "conflict_type",
+    "dissenting_agents",
+    "score_table",
+    "routing_hint",
+    "payload_forward",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pf-consensus-action-v1",
+      "description": "Schema identifier for this payload type."
+    },
+    "consensus_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this consensus round."
+    },
+    "produced_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 UTC timestamp when consensus was produced."
+    },
+    "arbiter_version": {
+      "type": "string",
+      "description": "Semantic version of the arbiter that produced this payload."
+    },
+    "resolution_method": {
+      "type": "string",
+      "enum": ["weighted_matrix", "majority", "confidence_threshold", "none"],
+      "description": "Arbitration algorithm applied."
+    },
+    "signal_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of signals that passed the confidence floor and were used in arbitration."
+    },
+    "participating_agents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "agent_id values of all accepted signals."
+    },
+    "winning_action": {
+      "type": "string",
+      "description": "Action verb of the consensus winner, e.g. 'rotate_yield'."
+    },
+    "winning_protocol": {
+      "type": "string",
+      "description": "Target DeFi protocol of the consensus winner, e.g. 'pendle'."
+    },
+    "consensus_allocation_bps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "description": "Trust-weighted average allocation in basis points across winner-group signals."
+    },
+    "consensus_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Geometric mean confidence across winner-group signals."
+    },
+    "conflict_detected": {
+      "type": "boolean",
+      "description": "True if at least two accepted signals disagree on action key."
+    },
+    "conflict_type": {
+      "type": "string",
+      "enum": ["action_split", "allocation_spread", "protocol_divergence", "none"],
+      "description": "Classification of the detected conflict."
+    },
+    "dissenting_agents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "agent_id values whose action_key did not match the consensus winner."
+    },
+    "score_table": {
+      "type": "array",
+      "description": "Per-signal scoring breakdown used by the weighted matrix.",
+      "items": {
+        "type": "object",
+        "required": ["agent_id", "agent_class", "action_key", "raw_score", "trust_weight", "weighted_score", "confidence", "allocation_bps"],
+        "properties": {
+          "agent_id":       { "type": "string" },
+          "agent_class":    { "type": "string" },
+          "action_key":     { "type": "string", "description": "Canonical '{action}::{protocol}' key." },
+          "raw_score":      { "type": "number" },
+          "trust_weight":   { "type": "number" },
+          "weighted_score": { "type": "number" },
+          "confidence":     { "type": "number", "minimum": 0, "maximum": 1 },
+          "allocation_bps": { "type": "integer", "minimum": 0, "maximum": 10000 }
+        }
+      }
+    },
+    "routing_hint": {
+      "type": "string",
+      "enum": ["task_node", "hive_mind", "hold", "escalate"],
+      "description": "Downstream routing recommendation. 'escalate' when score delta < CLEAR_WINNER_DELTA."
+    },
+    "payload_forward": {
+      "type": "object",
+      "description": "INTEGRATION STUB — downstream-ready sub-payload (pf-task-v1 envelope) for Task Node Signal Consumer."
+    },
+    "diagnostics": {
+      "type": "object",
+      "description": "Internal diagnostics block for observability and debugging.",
+      "properties": {
+        "raw_signal_count":   { "type": "integer" },
+        "accepted_count":     { "type": "integer" },
+        "rejected_count":     { "type": "integer" },
+        "rejected_details":   { "type": "array" },
+        "group_scores":       { "type": "object" },
+        "winner_score":       { "type": "number" },
+        "runner_up_score":    { "type": "number" },
+        "score_delta":        { "type": "number" },
+        "clear_winner_delta": { "type": "number" },
+        "confidence_floor":   { "type": "number" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

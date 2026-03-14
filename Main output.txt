@@ -1,0 +1,801 @@
+╔══════════════════════════════════════════════════════════════════╗
+║     POST FIAT TASK ROUTING ENGINE  —  DISPATCH REPORT           ║
+╚══════════════════════════════════════════════════════════════════╝
+  Routing hint  : nominal_operations
+  Network epoch : 4821  | UNL health: 29/34  | Consensus: 85.3%
+  Tasks routed  : 7  | Assigned: 7  | Gated: 0  | Failed: 0
+
+── NODE REGISTRY ─────────────────────────────────────────────────
+  NODE ID                  CLASS              SYNC         UPT%   STAKE  LOAD  TAGS
+  ✓ task-node-alpha        full_validator     synced       99.9    0.95     2  yield, pendle, rebalance, defi
+  ✓ task-node-gamma        task_node          synced       98.1    0.80     9  yield, validator, scoring, epoch
+  ✓ task-node-beta         task_node          synced       97.4    0.75     6  liquidity, hlp, risk, morpho
+  ✓ task-node-epsilon      archival           synced       99.5    0.55     0  archival, history, audit
+  ✗ task-node-delta        partial_validator  syncing      38.0    0.45     1  maple, withdrawal, liquidity
+
+── ROUTING DECISIONS ─────────────────────────────────────────────
+
+  [✓] task-0091  [CRI]  Rebalance Pendle PT-stETH allocation post-oracle update
+      Status  : assigned
+      Assigned: task-node-alpha  (composite 1.9002  urgency ×2.0)
+      Scores  : stake=1.000  uptime=0.998  spec=1.000  load=0.670
+      Reason  : Assigned to task-node-alpha [full_validator, gold] with composite score 1.9002 (urgency ×2.0). Stake: 1.000, Uptime: 0.9
+      Candidates (top 4):
+        ► task-node-alpha           score=1.9002  spec=1.000  load=0.670
+          task-node-gamma           score=1.1928  spec=0.275  load=0.165
+          task-node-epsilon         score=1.0959  spec=0.000  load=1.000
+          task-node-beta            score=1.0381  spec=0.000  load=0.301
+
+  [✓] task-0104  [HIG]  Rotate HLP liquidity — risk threshold breached
+      Status  : assigned
+      Assigned: task-node-beta  (composite 1.2286  urgency ×1.5)
+      Scores  : stake=0.750  uptime=0.996  spec=1.000  load=0.301
+      Reason  : Assigned to task-node-beta [task_node, silver] with composite score 1.2286 (urgency ×1.5). Stake: 0.750, Uptime: 0.996 (
+      Candidates (top 4):
+        ► task-node-beta            score=1.2286  spec=1.000  load=0.301
+          task-node-alpha           score=0.9751  spec=0.000  load=0.670
+          task-node-epsilon         score=0.8219  spec=0.000  load=1.000
+          task-node-gamma           score=0.7709  spec=0.000  load=0.165
+
+  [✓] task-0088  [MED]  Morpho vault cap approaching — assess deposit ceiling
+      Status  : assigned
+      Assigned: task-node-alpha  (composite 0.6501  urgency ×1.0)
+      Scores  : stake=1.000  uptime=0.998  spec=0.000  load=0.670
+      Reason  : Assigned to task-node-alpha [full_validator, gold] with composite score 0.6501 (urgency ×1.0). Stake: 1.000, Uptime: 0.9
+      Candidates (top 4):
+        ► task-node-alpha           score=0.6501  spec=0.000  load=0.670
+          task-node-beta            score=0.6140  spec=0.317  load=0.301
+          task-node-gamma           score=0.5964  spec=0.275  load=0.165
+          task-node-epsilon         score=0.5480  spec=0.000  load=1.000
+
+  [✓] task-0117  [MED]  Maple senior pool withdrawal window — queue redemption
+      Status  : assigned
+      Assigned: task-node-alpha  (composite 0.6501  urgency ×1.0)
+      Scores  : stake=1.000  uptime=0.998  spec=0.000  load=0.670
+      Reason  : Assigned to task-node-alpha [full_validator, gold] with composite score 0.6501 (urgency ×1.0). Stake: 1.000, Uptime: 0.9
+      Candidates (top 4):
+        ► task-node-alpha           score=0.6501  spec=0.000  load=0.670
+          task-node-beta            score=0.6140  spec=0.317  load=0.301
+          task-node-gamma           score=0.5964  spec=0.275  load=0.165
+          task-node-epsilon         score=0.5480  spec=0.000  load=1.000
+
+  [✓] task-0122  [MED]  Update validator scoring weights for epoch 4822
+      Status  : assigned
+      Assigned: task-node-gamma  (composite 0.7989  urgency ×1.0)
+      Scores  : stake=0.800  uptime=0.996  spec=0.950  load=0.165
+      Reason  : Assigned to task-node-gamma [task_node, silver] with composite score 0.7989 (urgency ×1.0). Stake: 0.800, Uptime: 0.996
+      Candidates (top 4):
+        ► task-node-gamma           score=0.7989  spec=0.950  load=0.165
+          task-node-alpha           score=0.6501  spec=0.000  load=0.670
+          task-node-epsilon         score=0.5480  spec=0.000  load=1.000
+          task-node-beta            score=0.5190  spec=0.000  load=0.301
+
+  [✓] task-0131  [LOW]  Archive epoch 4821 ledger proof for audit trail
+      Status  : assigned
+      Assigned: task-node-epsilon  (composite 0.5936  urgency ×0.7)
+      Scores  : stake=0.495  uptime=0.998  spec=1.000  load=1.000
+      Reason  : Assigned to task-node-epsilon [archival, bronze] with composite score 0.5936 (urgency ×0.7). Stake: 0.495, Uptime: 0.998
+      Candidates (top 4):
+        ► task-node-epsilon         score=0.5936  spec=1.000  load=1.000
+          task-node-alpha           score=0.4551  spec=0.000  load=0.670
+          task-node-beta            score=0.3633  spec=0.000  load=0.301
+          task-node-gamma           score=0.3597  spec=0.000  load=0.165
+
+  [✓] task-0142  [LOW]  Routine yield position health check
+      Status  : assigned
+      Assigned: task-node-alpha  (composite 0.6230  urgency ×0.7)
+      Scores  : stake=1.000  uptime=0.998  spec=0.800  load=0.670
+      Reason  : Assigned to task-node-alpha [full_validator, gold] with composite score 0.6231 (urgency ×0.7). Stake: 1.000, Uptime: 0.9
+      Candidates (top 4):
+        ► task-node-alpha           score=0.6230  spec=0.800  load=0.670
+          task-node-gamma           score=0.4212  spec=0.293  load=0.165
+          task-node-epsilon         score=0.3836  spec=0.000  load=1.000
+          task-node-beta            score=0.3633  spec=0.000  load=0.301
+
+════════════════════════════════════════════════════════════════════
+
+── RAW pf-routing-instruction-v1 JSON ARRAY ─────────────────────────
+[
+  {
+    "instruction_id": "cefd145c-fd09-42a5-a26a-816039ffd94a",
+    "produced_at": "2026-03-14T08:36:23.399158+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0091",
+    "task_priority": "critical",
+    "task_description": "Rebalance Pendle PT-stETH allocation post-oracle update",
+    "assigned_node_id": "task-node-alpha",
+    "assignment_status": "assigned",
+    "composite_score": 1.90015,
+    "constraint_scores": {
+      "stake_weight": 1.0,
+      "uptime": 0.9981,
+      "specialization": 1.0,
+      "load_headroom": 0.6703
+    },
+    "urgency_multiplier": 2.0,
+    "reasoning": "Assigned to task-node-alpha [full_validator, gold] with composite score 1.9002 (urgency \u00d72.0). Stake: 1.000, Uptime: 0.998 (99.9%), Specialization: 1.000 (tags matched: ['pendle', 'rebalance', 'yield']), Load headroom: 0.670 (2 active tasks). Runner-up: task-node-gamma (score 1.1928, gap 0.7073). Re-routing stalled task (was 187m stalled on hm-coord-02).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-alpha",
+        "composite_score": 1.90015,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 1.0,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-gamma",
+        "composite_score": 1.19281,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.275,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-epsilon",
+        "composite_score": 1.09591,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 0.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-beta",
+        "composite_score": 1.03809,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 0.0,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0091",
+      "node_id": "task-node-alpha",
+      "priority": "critical",
+      "tags": [
+        "yield",
+        "pendle",
+        "rebalance",
+        "yield",
+        "pendle"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399153+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  },
+  {
+    "instruction_id": "d7fe1232-ab0b-4653-8cd6-8ccf8f1ec02f",
+    "produced_at": "2026-03-14T08:36:23.399221+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0104",
+    "task_priority": "high",
+    "task_description": "Rotate HLP liquidity \u2014 risk threshold breached",
+    "assigned_node_id": "task-node-beta",
+    "assignment_status": "assigned",
+    "composite_score": 1.22857,
+    "constraint_scores": {
+      "stake_weight": 0.75,
+      "uptime": 0.9955,
+      "specialization": 1.0,
+      "load_headroom": 0.3012
+    },
+    "urgency_multiplier": 1.5,
+    "reasoning": "Assigned to task-node-beta [task_node, silver] with composite score 1.2286 (urgency \u00d71.5). Stake: 0.750, Uptime: 0.996 (97.4%), Specialization: 1.000 (tags matched: ['hlp', 'liquidity', 'risk']), Load headroom: 0.301 (6 active tasks). Runner-up: task-node-alpha (score 0.9751, gap 0.2535).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-beta",
+        "composite_score": 1.22857,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 1.0,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-alpha",
+        "composite_score": 0.97512,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 0.0,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-epsilon",
+        "composite_score": 0.82193,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 0.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-gamma",
+        "composite_score": 0.77086,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.0,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0104",
+      "node_id": "task-node-beta",
+      "priority": "high",
+      "tags": [
+        "liquidity",
+        "hlp",
+        "risk",
+        "hlp",
+        "risk"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399219+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  },
+  {
+    "instruction_id": "4feaea29-f50b-4a5e-abe9-f4e9cf7cdf22",
+    "produced_at": "2026-03-14T08:36:23.399256+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0088",
+    "task_priority": "medium",
+    "task_description": "Morpho vault cap approaching \u2014 assess deposit ceiling",
+    "assigned_node_id": "task-node-alpha",
+    "assignment_status": "assigned",
+    "composite_score": 0.65008,
+    "constraint_scores": {
+      "stake_weight": 1.0,
+      "uptime": 0.9981,
+      "specialization": 0.0,
+      "load_headroom": 0.6703
+    },
+    "urgency_multiplier": 1.0,
+    "reasoning": "Assigned to task-node-alpha [full_validator, gold] with composite score 0.6501 (urgency \u00d71.0). Stake: 1.000, Uptime: 0.998 (99.9%), Specialization: 0.000 (tags matched: none), Load headroom: 0.670 (2 active tasks). Runner-up: task-node-beta (score 0.6140, gap 0.0360). Re-routing stalled task (was 72m stalled on ys-node-01).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-alpha",
+        "composite_score": 0.65008,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 0.0,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-beta",
+        "composite_score": 0.61404,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 0.3167,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-gamma",
+        "composite_score": 0.59641,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.275,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-epsilon",
+        "composite_score": 0.54795,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 0.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0088",
+      "node_id": "task-node-alpha",
+      "priority": "medium",
+      "tags": [
+        "morpho",
+        "vault",
+        "morpho",
+        "capacity"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399255+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  },
+  {
+    "instruction_id": "a134d535-89b4-430e-9927-ef0311511775",
+    "produced_at": "2026-03-14T08:36:23.399286+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0117",
+    "task_priority": "medium",
+    "task_description": "Maple senior pool withdrawal window \u2014 queue redemption",
+    "assigned_node_id": "task-node-alpha",
+    "assignment_status": "assigned",
+    "composite_score": 0.65008,
+    "constraint_scores": {
+      "stake_weight": 1.0,
+      "uptime": 0.9981,
+      "specialization": 0.0,
+      "load_headroom": 0.6703
+    },
+    "urgency_multiplier": 1.0,
+    "reasoning": "Assigned to task-node-alpha [full_validator, gold] with composite score 0.6501 (urgency \u00d71.0). Stake: 1.000, Uptime: 0.998 (99.9%), Specialization: 0.000 (tags matched: none), Load headroom: 0.670 (2 active tasks). Runner-up: task-node-beta (score 0.6140, gap 0.0360).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-alpha",
+        "composite_score": 0.65008,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 0.0,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-beta",
+        "composite_score": 0.61404,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 0.3167,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-gamma",
+        "composite_score": 0.59641,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.275,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-epsilon",
+        "composite_score": 0.54795,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 0.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0117",
+      "node_id": "task-node-alpha",
+      "priority": "medium",
+      "tags": [
+        "maple",
+        "withdrawal",
+        "maple",
+        "liquidity"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399284+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  },
+  {
+    "instruction_id": "7bb83fb6-4299-467e-9570-df9085b4a09e",
+    "produced_at": "2026-03-14T08:36:23.399317+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0122",
+    "task_priority": "medium",
+    "task_description": "Update validator scoring weights for epoch 4822",
+    "assigned_node_id": "task-node-gamma",
+    "assignment_status": "assigned",
+    "composite_score": 0.79891,
+    "constraint_scores": {
+      "stake_weight": 0.8,
+      "uptime": 0.9964,
+      "specialization": 0.95,
+      "load_headroom": 0.1653
+    },
+    "urgency_multiplier": 1.0,
+    "reasoning": "Assigned to task-node-gamma [task_node, silver] with composite score 0.7989 (urgency \u00d71.0). Stake: 0.800, Uptime: 0.996 (98.1%), Specialization: 0.950 (tags matched: ['epoch', 'scoring', 'validator']), Load headroom: 0.165 (9 active tasks). Runner-up: task-node-alpha (score 0.6501, gap 0.1488).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-gamma",
+        "composite_score": 0.79891,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.95,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-alpha",
+        "composite_score": 0.65008,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 0.0,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-epsilon",
+        "composite_score": 0.54795,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 0.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-beta",
+        "composite_score": 0.51904,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 0.0,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0122",
+      "node_id": "task-node-gamma",
+      "priority": "medium",
+      "tags": [
+        "validator",
+        "epoch",
+        "scoring",
+        "validator",
+        "scoring"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399315+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  },
+  {
+    "instruction_id": "a47e20b2-d0ed-445a-a1ed-9cdfb95fcb07",
+    "produced_at": "2026-03-14T08:36:23.399347+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0131",
+    "task_priority": "low",
+    "task_description": "Archive epoch 4821 ledger proof for audit trail",
+    "assigned_node_id": "task-node-epsilon",
+    "assignment_status": "assigned",
+    "composite_score": 0.59357,
+    "constraint_scores": {
+      "stake_weight": 0.495,
+      "uptime": 0.9978,
+      "specialization": 1.0,
+      "load_headroom": 1.0
+    },
+    "urgency_multiplier": 0.7,
+    "reasoning": "Assigned to task-node-epsilon [archival, bronze] with composite score 0.5936 (urgency \u00d70.7). Stake: 0.495, Uptime: 0.998 (99.5%), Specialization: 1.000 (tags matched: ['archival', 'audit', 'history']), Load headroom: 1.000 (0 active tasks). Runner-up: task-node-alpha (score 0.4551, gap 0.1385).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-epsilon",
+        "composite_score": 0.59357,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 1.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-alpha",
+        "composite_score": 0.45505,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 0.0,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-beta",
+        "composite_score": 0.36333,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 0.0,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-gamma",
+        "composite_score": 0.35973,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.0,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0131",
+      "node_id": "task-node-epsilon",
+      "priority": "low",
+      "tags": [
+        "archival",
+        "audit",
+        "archival",
+        "history"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399345+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  },
+  {
+    "instruction_id": "9ddab504-b919-479a-bc14-d6b973be437a",
+    "produced_at": "2026-03-14T08:36:23.399376+00:00",
+    "engine_version": "1.0.0",
+    "task_id": "task-0142",
+    "task_priority": "low",
+    "task_description": "Routine yield position health check",
+    "assigned_node_id": "task-node-alpha",
+    "assignment_status": "assigned",
+    "composite_score": 0.62305,
+    "constraint_scores": {
+      "stake_weight": 1.0,
+      "uptime": 0.9981,
+      "specialization": 0.8,
+      "load_headroom": 0.6703
+    },
+    "urgency_multiplier": 0.7,
+    "reasoning": "Assigned to task-node-alpha [full_validator, gold] with composite score 0.6231 (urgency \u00d70.7). Stake: 1.000, Uptime: 0.998 (99.9%), Specialization: 0.800 (tags matched: ['defi', 'yield']), Load headroom: 0.670 (2 active tasks). Runner-up: task-node-gamma (score 0.4212, gap 0.2018).",
+    "candidate_scores": [
+      {
+        "rank": 1,
+        "node_id": "task-node-alpha",
+        "composite_score": 0.62305,
+        "constraint_scores": {
+          "stake_weight": 1.0,
+          "uptime": 0.9981,
+          "specialization": 0.8,
+          "load_headroom": 0.6703
+        },
+        "eligible": true,
+        "active_tasks": 2,
+        "uptime_pct": 99.92
+      },
+      {
+        "rank": 2,
+        "node_id": "task-node-gamma",
+        "composite_score": 0.42123,
+        "constraint_scores": {
+          "stake_weight": 0.8,
+          "uptime": 0.9964,
+          "specialization": 0.2929,
+          "load_headroom": 0.1653
+        },
+        "eligible": true,
+        "active_tasks": 9,
+        "uptime_pct": 98.1
+      },
+      {
+        "rank": 3,
+        "node_id": "task-node-epsilon",
+        "composite_score": 0.38357,
+        "constraint_scores": {
+          "stake_weight": 0.495,
+          "uptime": 0.9978,
+          "specialization": 0.0,
+          "load_headroom": 1.0
+        },
+        "eligible": true,
+        "active_tasks": 0,
+        "uptime_pct": 99.5
+      },
+      {
+        "rank": 4,
+        "node_id": "task-node-beta",
+        "composite_score": 0.36333,
+        "constraint_scores": {
+          "stake_weight": 0.75,
+          "uptime": 0.9955,
+          "specialization": 0.0,
+          "load_headroom": 0.3012
+        },
+        "eligible": true,
+        "active_tasks": 6,
+        "uptime_pct": 97.4
+      }
+    ],
+    "routing_hint_applied": "nominal_operations",
+    "weights_used": {
+      "stake_weight": 0.3,
+      "uptime": 0.25,
+      "specialization": 0.3,
+      "load_headroom": 0.15
+    },
+    "execution_ack": false,
+    "payload_forward": {
+      "schema": "pf-task-dispatch-v1",
+      "task_id": "task-0142",
+      "node_id": "task-node-alpha",
+      "priority": "low",
+      "tags": [
+        "yield",
+        "defi",
+        "yield"
+      ],
+      "dispatch_at": "2026-03-14T08:36:23.399375+00:00",
+      "stub": true
+    },
+    "schema": "pf-routing-instruction-v1"
+  }
+]

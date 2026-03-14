@@ -1,0 +1,169 @@
+{
+  "schema": "pf-global-state-v1",
+  "snapshot_id": "snap-20260311-001",
+  "captured_at": "2026-03-11T08:00:00+00:00",
+  "network": {
+    "epoch": 4821,
+    "chain_height": 9204817,
+    "ledger_close_ms": 3850,
+    "unl_size": 34,
+    "unl_healthy": 29,
+    "unl_degraded": 5,
+    "consensus_pct": 85.3,
+    "tps_current": 412,
+    "tps_peak_24h": 890,
+    "fee_base_drops": 12,
+    "amendment_votes_pending": 2
+  },
+  "active_users": {
+    "total": 18420,
+    "wallets_active_24h": 3201,
+    "new_wallets_24h": 147,
+    "power_users": [
+      { "address": "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh", "task_count": 42, "trust_tier": "gold" },
+      { "address": "rPT1Sjq2YGrBMTttX4GZHjKu9dyfzbpAYe", "task_count": 31, "trust_tier": "gold" },
+      { "address": "rN7n3473SaZBCG4dFL83w7PB28NxnSGZH",  "task_count": 28, "trust_tier": "silver" }
+    ]
+  },
+  "outstanding_tasks": {
+    "total": 2847,
+    "by_priority": {
+      "critical": 12,
+      "high":     88,
+      "medium":  634,
+      "low":    2113
+    },
+    "by_status": {
+      "pending":     1204,
+      "in_progress":  891,
+      "stalled":      312,
+      "review":       440
+    },
+    "stalled_threshold_minutes": 45,
+    "oldest_stalled_minutes": 187,
+    "task_queue": [
+      {
+        "task_id": "task-0091",
+        "priority": "critical",
+        "status": "stalled",
+        "assigned_agent": "hm-coord-02",
+        "stalled_minutes": 187,
+        "description": "Rebalance Pendle PT-stETH allocation post-oracle update",
+        "context_tags": ["yield", "pendle", "rebalance"]
+      },
+      {
+        "task_id": "task-0104",
+        "priority": "critical",
+        "status": "pending",
+        "assigned_agent": null,
+        "stalled_minutes": 0,
+        "description": "Rotate HLP liquidity — risk threshold breached",
+        "context_tags": ["liquidity", "hlp", "risk"]
+      },
+      {
+        "task_id": "task-0088",
+        "priority": "high",
+        "status": "stalled",
+        "assigned_agent": "ys-node-01",
+        "stalled_minutes": 72,
+        "description": "Morpho vault cap approaching — assess deposit ceiling",
+        "context_tags": ["morpho", "vault", "capacity"]
+      },
+      {
+        "task_id": "task-0117",
+        "priority": "high",
+        "status": "in_progress",
+        "assigned_agent": "ys-node-03",
+        "stalled_minutes": 0,
+        "description": "Maple senior pool withdrawal window — queue redemption",
+        "context_tags": ["maple", "withdrawal", "liquidity"]
+      },
+      {
+        "task_id": "task-0122",
+        "priority": "medium",
+        "status": "pending",
+        "assigned_agent": null,
+        "stalled_minutes": 0,
+        "description": "Update validator scoring weights for epoch 4822",
+        "context_tags": ["validator", "epoch", "scoring"]
+      }
+    ]
+  },
+  "track_status": {
+    "yield_sentinel": {
+      "status": "degraded",
+      "active_nodes": 3,
+      "total_nodes": 5,
+      "last_signal_age_s": 94,
+      "signal_queue_depth": 18,
+      "error_rate_pct": 4.2,
+      "last_error": "feed_timeout on ys-node-04"
+    },
+    "hive_mind": {
+      "status": "healthy",
+      "active_nodes": 4,
+      "total_nodes": 4,
+      "last_signal_age_s": 11,
+      "signal_queue_depth": 3,
+      "error_rate_pct": 0.1,
+      "last_error": null
+    },
+    "validator_health": {
+      "status": "warning",
+      "active_nodes": 2,
+      "total_nodes": 3,
+      "last_signal_age_s": 210,
+      "signal_queue_depth": 0,
+      "error_rate_pct": 1.8,
+      "last_error": "vh-monitor-03 unresponsive"
+    },
+    "task_node": {
+      "status": "healthy",
+      "active_nodes": 6,
+      "total_nodes": 6,
+      "last_signal_age_s": 5,
+      "signal_queue_depth": 7,
+      "error_rate_pct": 0.0,
+      "last_error": null
+    },
+    "signal_arbiter": {
+      "status": "healthy",
+      "active_nodes": 1,
+      "total_nodes": 1,
+      "last_signal_age_s": 8,
+      "signal_queue_depth": 2,
+      "error_rate_pct": 0.0,
+      "last_error": null
+    }
+  },
+  "yield_positions": {
+    "total_tvl_usd": 4817230,
+    "positions": [
+      { "protocol": "pendle",  "tvl_usd": 1920400, "apy_pct": 14.2, "capacity_used_pct": 91, "alert": "near_cap" },
+      { "protocol": "morpho",  "tvl_usd": 1102800, "apy_pct":  9.8, "capacity_used_pct": 78, "alert": null },
+      { "protocol": "maple",   "tvl_usd":  884200, "apy_pct":  8.1, "capacity_used_pct": 55, "alert": null },
+      { "protocol": "hlp",     "tvl_usd":  909830, "apy_pct":  6.4, "capacity_used_pct": 83, "alert": "risk_threshold" }
+    ]
+  },
+  "routing_metadata": {
+    "last_arbiter_consensus": {
+      "consensus_id": "7938d811-fab7-4217-a3ef-bf4ea1488886",
+      "winning_action": "rotate_yield",
+      "winning_protocol": "pendle",
+      "routing_hint": "task_node",
+      "produced_at": "2026-03-11T07:58:44+00:00"
+    },
+    "active_agent_ids": [
+      "ys-node-01", "ys-node-02", "ys-node-03",
+      "hm-coord-02",
+      "vh-monitor-01", "vh-monitor-02",
+      "task-node-01", "task-node-02"
+    ],
+    "suppressed_agent_ids": ["ys-node-04", "vh-monitor-03"],
+    "override_flags": {
+      "force_escalate": false,
+      "maintenance_mode": false,
+      "read_only": false
+    }
+  }
+}
